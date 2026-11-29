@@ -6,6 +6,7 @@ const phoneSlider = document.getElementById("phone-slider");
 const phoneDisplay = document.getElementById("phone-display");
 const minusButton = document.getElementById("minus-button");
 const plusButton = document.getElementById("plus-button");
+const binaryAgeInput = document.getElementById("binary-age");
 
 nameInput.addEventListener("keydown", function(event) {
     if(event.key === "Backspace"){
@@ -42,3 +43,11 @@ plusButton.addEventListener("click", function(){
         updatePhoneDisplay(phoneSlider.value);
     }
 })
+
+binaryAgeInput.addEventListener("keydown", function(event){
+    const allowedKeys = ["0", "1", "Backspace", "ArrowLeft", "ArrowRight"];
+
+    if (!allowedKeys.includes(event.key)){
+        event.preventDefault();
+    }
+});
