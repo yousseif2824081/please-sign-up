@@ -31,6 +31,16 @@
             <label for = "binary-age">Age in days (binary only)</label>
             <input type = "text" id = "binary-age" placeholder = "Calculate your age in days and convert it to binary">
         </div>
+
+        <div class = "field">
+            <label for = "password">Password</label>
+            <small class = "rules-text">Must have: 5 Uppercase letters, 5 Lowercase letters, 5 symbols, 5 numbers (no duplicates)</small>
+            <div class = "password-wrapper">
+                <input type = "text" id = "password">
+                <button type = "button" id = "check-password-button">Check</button>
+            </div>
+            <p class = "hint-text" id = "password-message"></p>
+        </div>
     </div>
 
     <script src = "script.js"></script>

@@ -94,3 +94,35 @@ input[type="range"]{
 .small-edit button:hover{
     background-color: #cbd5e1;
 }
+
+.rules-text{
+    color: #64748b;
+    display: block;
+    font-size: 11px;
+    margin-bottom: 6px;
+}
+
+.password-wrapper{
+    display: flex;
+    gap: 8px;
+}
+
+.password-wrapper input {
+    flex: 1;
+}
+
+#check-password-button{
+    background-color: #0f172a;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 0 16px;
+    cursor: pointer;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background-color 0.2s;
+}
+
+#check-password-button:hover{
+    background-color: #334155;
+}

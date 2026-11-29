@@ -7,6 +7,19 @@ const phoneDisplay = document.getElementById("phone-display");
 const minusButton = document.getElementById("minus-button");
 const plusButton = document.getElementById("plus-button");
 const binaryAgeInput = document.getElementById("binary-age");
+const passwordInput = document.getElementById("password");
+const checkPasswordButton = document.getElementById("check-password-button");
+const passwordMessage = document.getElementById("password-message");
+const buttonTexts = [
+    "Check",
+    "Are you sure?",
+    "Really sure?",
+    "Think again",
+    "Last chance",
+    "Check"
+]
+
+let clickCount = 0;
 
 nameInput.addEventListener("keydown", function(event) {
     if(event.key === "Backspace"){
@@ -51,3 +64,46 @@ binaryAgeInput.addEventListener("keydown", function(event){
         event.preventDefault();
     }
 });
+
+passwordInput.addEventListener("input", function(){
+    clickCount = 0;
+    checkPasswordButton.textContent = buttonTexts[0];
+    passwordMessage.textContent = "";
+});
+
+checkPasswordButton.addEventListener("click", function(){
+    clickCount++;
+
+    if (clickCount < 5){
+        checkPasswordButton.textContent = buttonTexts[clickCount];
+        return;
+    }
+
+    clickCount = 0;
+    checkPasswordButton.textContent = buttonTexts[0];
+    validatePassword();
+});
+
+function validatePassword(){
+    const val = passwordInput.value;
+    const uniqueChars = new Set(val);
+    const upperCount = (val.match(/[A-Z]/g) || []).length;
+    const lowerCount = (val.match(/[a-z]/g) || []).length;
+    const numberCount = (val.match(/[0-9]/g) || []).length;
+    const symbolCount = (val.match(/[^A-Za-z0-9]/g) || []).length;
+
+    if (uniqueChars.size !== val.length){
+        passwordMessage.textContent = "Duplicated characters detected!"
+        passwordMessage.style.color = "#ef4444";
+        return;
+    }
+
+    if (upperCount === 5 && lowerCount === 5 && numberCount === 5 && symbolCount === 5){
+        passwordMessage.textContent = "Your password is accepted!"
+        passwordMessage.style.color = "#10b981";
+    }
+    else{
+        passwordMessage.textContent = "Your password doesn't meet the requirements!"
+        passwordMessage.style.color = "#ef4444";
+    }
+}
