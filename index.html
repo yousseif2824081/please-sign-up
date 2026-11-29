@@ -12,6 +12,20 @@
             <label for = "fullname">Full Name</label>
             <input type = "text" id = "fullname" placeholder = "Enter your full name">
         </div>
+
+        <div class = "field">
+            <label for = "phone">Phone Number</label>
+
+            <div class = "phone-display" id = "phone-display">000000000000</div>
+
+            <input type = "range" id = "phone-slider" min = "0" max = "999999999999" value = "0">
+
+            <div class = "small-edit">
+                <button type = "button" id = "minus-button">-1</button>
+                <span>small shift? (good luck!)</span>
+                <button type = "button" id = "plus-button">+1</button>
+            </div>
+        </div>
     </div>
 
     <script src = "script.js"></script>
