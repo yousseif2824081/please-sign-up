@@ -120,14 +120,14 @@ function areAllFieldsFilled(){
 }
 
 submitButton.addEventListener("click", function(){
-    if(!areAllFieldsFilled){
-        submitMessage.textContent = "Error: plz fill all the fields first"
+    if(!areAllFieldsFilled()){
+        submitMessage.textContent = "Error: please fill all the fields first"
         submitMessage.style.color = "#ef4444";
     }
 });
 
 submitButton.addEventListener("mouseover", function(){
-    if (areAllFieldsFilled === true){
+    if (areAllFieldsFilled() === true){
         const maxX = window.innerWidth - 180;
         const maxY = window.innerHeight - 60;
         const randomX = Math.floor(Math.random() * maxX);
