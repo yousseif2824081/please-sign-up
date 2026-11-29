@@ -18,6 +18,8 @@ const buttonTexts = [
     "Last chance",
     "Check"
 ]
+const submitButton = document.getElementById("submit-button");
+const submitMessage = document.getElementById("submit-message");
 
 let clickCount = 0;
 
@@ -107,3 +109,35 @@ function validatePassword(){
         passwordMessage.style.color = "#ef4444";
     }
 }
+
+function areAllFieldsFilled(){
+    const isNameFilled = nameInput.value.trim() !== "";
+    const isPhoneFilled = Number(phoneSlider.value) > 0;
+    const isAgeFilled = binaryAgeInput.value.trim() !== "";
+    const isPaswwordFilled = passwordInput.value.trim() !== "";
+
+    return isNameFilled && isPhoneFilled && isAgeFilled && isPaswwordFilled;
+}
+
+submitButton.addEventListener("click", function(){
+    if(!areAllFieldsFilled){
+        submitMessage.textContent = "Error: plz fill all the fields first"
+        submitMessage.style.color = "#ef4444";
+    }
+});
+
+submitButton.addEventListener("mouseover", function(){
+    if (areAllFieldsFilled === true){
+        const maxX = window.innerWidth - 180;
+        const maxY = window.innerHeight - 60;
+        const randomX = Math.floor(Math.random() * maxX);
+        const randomY = Math.floor(Math.random() * maxY);
+
+        submitMessage.textContent = "";
+        submitButton.style.position = "fixed";
+        submitButton.style.width = "150px"
+
+        submitButton.style.left = randomX + "px";
+        submitButton.style.top = randomY + "px";
+    }
+});
